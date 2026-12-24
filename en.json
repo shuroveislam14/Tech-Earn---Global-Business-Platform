@@ -1,6 +1,0 @@
-{
-  "_meta": {"code":"en", "name":"English", "direction":"ltr"},
-  "common": {"home":"Home", "back":"Back", "loading":"Loading…", "retry":"Retry", "save":"Save", "cancel":"Cancel", "logout":"Logout"},
-  "auth": {"login":"Login", "register":"Register", "phone":"Phone number", "email":"Email", "password":"Password", "forgot":"Forgot password?"},
-  "navigation": {"dashboard":"Dashboard", "tasks":"Micro Tasks", "projects":"Projects", "wallet":"Wallet", "referrals":"Referrals", "profile":"Profile", "settings":"Settings"}
-}
