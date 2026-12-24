@@ -1,6 +1,0 @@
-{
-  "_meta": {"code":"bn", "name":"বাংলা", "direction":"ltr"},
-  "common": {"home":"হোম", "back":"ফিরে যান", "loading":"লোড হচ্ছে…", "retry":"আবার চেষ্টা করুন", "save":"সংরক্ষণ", "cancel":"বাতিল", "logout":"লগআউট"},
-  "auth": {"login":"লগইন", "register":"রেজিস্ট্রেশন", "phone":"মোবাইল নম্বর", "email":"ইমেইল", "password":"পাসওয়ার্ড", "forgot":"পাসওয়ার্ড ভুলে গেছেন?"},
-  "navigation": {"dashboard":"ড্যাশবোর্ড", "tasks":"মাইক্রো টাস্ক", "projects":"প্রজেক্ট", "wallet":"ওয়ালেট", "referrals":"রেফারেল", "profile":"প্রোফাইল", "settings":"সেটিংস"}
-}
