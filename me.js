@@ -1,0 +1,1 @@
+const H=require('../lib/http');module.exports=async(req,res)=>{try{const s=await H.session(req,'user');if(!s)return H.send(res,401,{authenticated:false});H.send(res,200,{authenticated:true,user:{id:s.id,name:s.name,phone:s.phone,mobile:s.phone,email:s.email,referralCode:s.referral_code,status:s.status}})}catch(e){H.send(res,500,{error:'Session check failed'})}};
