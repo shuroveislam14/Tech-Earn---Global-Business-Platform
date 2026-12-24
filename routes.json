@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "note": "Route inventory and planned page ownership. Do not treat entries marked planned as implemented UI modules.",
+  "existing": [
+    {"path":"/", "file":"index.html", "status":"legacy-source-preserved"},
+    {"path":"/app", "file":"user.html", "status":"legacy-source-preserved"},
+    {"path":"/admin", "file":"admin.html", "status":"legacy-source-preserved"},
+    {"path":"/reset-password", "file":"reset-password.html", "status":"available"},
+    {"path":"/admin-reset-password", "file":"admin-reset-password.html", "status":"available"}
+  ],
+  "planned_user_pages": [
+    "/login", "/register", "/forgot-password", "/home", "/physical-products", "/digital-products", "/mobile-recharge", "/telecom-offers", "/bill-pay", "/micro-jobs", "/job-post", "/smm-work", "/live-courses", "/course-sell", "/rewards/iq-test", "/rewards/smart-task", "/rewards/welcome-bonus", "/rewards/team-bonus", "/rewards/leadership-rank", "/rewards/coupons", "/targets/daily", "/targets/milestone", "/targets/special", "/community/blood-donation", "/community/fund-raising", "/community/feedback", "/community/experience", "/community/special-work", "/community/warnings", "/community/meetings", "/team/management", "/team/training", "/team/support-mentor", "/team/media-creative", "/team/super-active", "/wallet", "/deposit", "/withdraw", "/referrals", "/my-tasks", "/my-submissions", "/notifications", "/profile", "/language", "/notification-settings", "/about", "/privacy-policy", "/terms", "/refund-policy", "/legal", "/reviews"
+  ],
+  "planned_admin_pages": [
+    "/admin/users", "/admin/tasks", "/admin/submissions", "/admin/wallet", "/admin/deposits", "/admin/withdrawals", "/admin/projects", "/admin/packages", "/admin/referrals", "/admin/shop", "/admin/learning", "/admin/support", "/admin/blood-donation", "/admin/notifications", "/admin/media", "/admin/roles", "/admin/settings", "/admin/security"
+  ]
+}
