@@ -1,1 +1,0 @@
-const TE_CONFIG={apiKey:"AIzaSyAt8ybATSlffKj6vDFZ7UsoJdpipFYgywo",authDomain:"techearnglobalbusinessplatform.firebaseapp.com",databaseURL:"https://techearnglobalbusinessplatform-default-rtdb.firebaseio.com",projectId:"techearnglobalbusinessplatform",appId:"1:947483153265:web:a05a1a9f2ea66385249cd0"};
