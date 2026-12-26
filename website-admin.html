@@ -43,4 +43,4 @@ function save(path,val){if(!uid)return say('এখনো সংযোগ হয�
  .catch(()=>say('অনুমতি নেই। Firebase Database-এ admins/'+uid+' = true যোগ করুন।'));}
 $('saveN').onclick=()=>save('site/notice',$('notice').value.trim());
 $('save').onclick=()=>save('site/features/'+$('sel').value,{enabled:$('enabled').checked,name:$('name').value.trim(),icon:$('icon').value.trim(),desc:$('desc').value.trim(),content:$('content').value});
-</script></body></html>
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script></body></html>

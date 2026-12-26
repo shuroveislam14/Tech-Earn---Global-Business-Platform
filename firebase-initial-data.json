@@ -1,0 +1,22 @@
+{
+  "site": {
+    "notice": "",
+    "maintenanceMessage": "",
+    "changeNote": "Tech Earn v10 initial configuration",
+    "features": {},
+    "withdrawal": {
+      "minimum": 100
+    }
+  },
+  "appMeta": {
+    "version": 10,
+    "updatedAt": 1798286400000,
+    "changeNote": "Tech Earn v10.0.0 initial release"
+  },
+  "public": {
+    "stats": {
+      "members": 0,
+      "activeMembers": 0
+    }
+  }
+}

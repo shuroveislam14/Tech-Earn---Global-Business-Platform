@@ -4,32 +4,68 @@
     ".write": false,
     "site": {
       ".read": true,
-      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+      ".write": "auth != null && auth.token.admin === true"
+    },
+    "appMeta": {
+      ".read": true,
+      ".write": "auth != null && auth.token.admin === true"
     },
     "public": {
       ".read": true,
-      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+      ".write": "auth != null && auth.token.admin === true"
     },
     "users": {
       "$uid": {
-        ".read": "auth != null && auth.uid === $uid",
-        ".write": "auth != null && auth.uid === $uid",
-        "premium": {
-          ".validate": "newData.val() === false || newData.val() === data.val()"
-        }
+        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true)",
+        ".write": false
+      }
+    },
+    "userIndex": {
+      ".read": "auth != null && auth.token.admin === true",
+      ".write": false
+    },
+    "refcodes": {
+      ".read": false,
+      ".write": false
+    },
+    "referrals": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true)",
+        ".write": false
+      }
+    },
+    "wallets": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true)",
+        ".write": false
+      }
+    },
+    "ledger": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true)",
+        ".write": false
       }
     },
     "submissions": {
       "$uid": {
-        ".read": "auth != null && auth.uid === $uid",
-        ".write": "auth != null && auth.uid === $uid"
+        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true)",
+        ".write": "auth != null && auth.uid === $uid && auth.token.admin !== true"
       }
     },
     "withdraws": {
-      ".indexOn": [
-        "uid",
-        "status"
-      ]
+      ".indexOn": ["uid", "status"],
+      "$id": {
+        ".read": "auth != null && auth.token.admin === true",
+        ".write": false
+      }
+    },
+    "admins": {
+      ".read": "auth != null && auth.token.admin === true",
+      ".write": false
+    },
+    "auditLog": {
+      ".read": "auth != null && auth.token.admin === true",
+      ".write": false
     }
   }
 }
