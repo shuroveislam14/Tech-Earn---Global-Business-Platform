@@ -1,14 +1,239 @@
 {
-  "version": 2,
-  "cleanUrls": true,
-  "headers": [
-    {"source":"/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"},{"key":"Permissions-Policy","value":"camera=(), microphone=(), geolocation=()"}]},
-    {"source":"/sw.js","headers":[{"key":"Cache-Control","value":"no-cache"}]},
-    {"source":"/api/(.*)","headers":[{"key":"Cache-Control","value":"no-store"}]}
-  ],
   "rewrites": [
-    {"source":"/app","destination":"/user.html"},
-    {"source":"/dashboard","destination":"/user.html"},
-    {"source":"/admin","destination":"/admin.html"}
+    {
+      "source": "/login",
+      "destination": "/login.html"
+    },
+    {
+      "source": "/register",
+      "destination": "/register.html"
+    },
+    {
+      "source": "/forgot-password",
+      "destination": "/forgot-password.html"
+    },
+    {
+      "source": "/home",
+      "destination": "/home.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin-app.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/bill-pay",
+      "destination": "/bill-pay.html"
+    },
+    {
+      "source": "/community-blood-donation",
+      "destination": "/community-blood-donation.html"
+    },
+    {
+      "source": "/community-experience",
+      "destination": "/community-experience.html"
+    },
+    {
+      "source": "/community-feedback",
+      "destination": "/community-feedback.html"
+    },
+    {
+      "source": "/community-fund-raising",
+      "destination": "/community-fund-raising.html"
+    },
+    {
+      "source": "/community-meetings",
+      "destination": "/community-meetings.html"
+    },
+    {
+      "source": "/community-special-work",
+      "destination": "/community-special-work.html"
+    },
+    {
+      "source": "/community-warnings",
+      "destination": "/community-warnings.html"
+    },
+    {
+      "source": "/course-sell",
+      "destination": "/course-sell.html"
+    },
+    {
+      "source": "/deposit",
+      "destination": "/deposit.html"
+    },
+    {
+      "source": "/digital-products",
+      "destination": "/digital-products.html"
+    },
+    {
+      "source": "/job-post",
+      "destination": "/job-post.html"
+    },
+    {
+      "source": "/language",
+      "destination": "/language.html"
+    },
+    {
+      "source": "/legal",
+      "destination": "/legal.html"
+    },
+    {
+      "source": "/live-courses",
+      "destination": "/live-courses.html"
+    },
+    {
+      "source": "/micro-jobs",
+      "destination": "/micro-jobs.html"
+    },
+    {
+      "source": "/mobile-recharge",
+      "destination": "/mobile-recharge.html"
+    },
+    {
+      "source": "/my-submissions",
+      "destination": "/my-submissions.html"
+    },
+    {
+      "source": "/my-tasks",
+      "destination": "/my-tasks.html"
+    },
+    {
+      "source": "/notification-settings",
+      "destination": "/notification-settings.html"
+    },
+    {
+      "source": "/notifications",
+      "destination": "/notifications.html"
+    },
+    {
+      "source": "/official-website",
+      "destination": "/official-website.html"
+    },
+    {
+      "source": "/physical-products",
+      "destination": "/physical-products.html"
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy-policy.html"
+    },
+    {
+      "source": "/profile",
+      "destination": "/profile.html"
+    },
+    {
+      "source": "/referral",
+      "destination": "/referral.html"
+    },
+    {
+      "source": "/refund-policy",
+      "destination": "/refund-policy.html"
+    },
+    {
+      "source": "/reviews",
+      "destination": "/reviews.html"
+    },
+    {
+      "source": "/rewards-coupons",
+      "destination": "/rewards-coupons.html"
+    },
+    {
+      "source": "/rewards-iq-test",
+      "destination": "/rewards-iq-test.html"
+    },
+    {
+      "source": "/rewards-leadership-rank",
+      "destination": "/rewards-leadership-rank.html"
+    },
+    {
+      "source": "/rewards-smart-task",
+      "destination": "/rewards-smart-task.html"
+    },
+    {
+      "source": "/rewards-team-bonus",
+      "destination": "/rewards-team-bonus.html"
+    },
+    {
+      "source": "/rewards-welcome-bonus",
+      "destination": "/rewards-welcome-bonus.html"
+    },
+    {
+      "source": "/smm-work",
+      "destination": "/smm-work.html"
+    },
+    {
+      "source": "/targets-daily",
+      "destination": "/targets-daily.html"
+    },
+    {
+      "source": "/targets-milestone",
+      "destination": "/targets-milestone.html"
+    },
+    {
+      "source": "/targets-special",
+      "destination": "/targets-special.html"
+    },
+    {
+      "source": "/team-management",
+      "destination": "/team-management.html"
+    },
+    {
+      "source": "/team-media-creative",
+      "destination": "/team-media-creative.html"
+    },
+    {
+      "source": "/team-super-active",
+      "destination": "/team-super-active.html"
+    },
+    {
+      "source": "/team-support-mentor",
+      "destination": "/team-support-mentor.html"
+    },
+    {
+      "source": "/team-training",
+      "destination": "/team-training.html"
+    },
+    {
+      "source": "/telecom-offers",
+      "destination": "/telecom-offers.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html"
+    },
+    {
+      "source": "/wallet",
+      "destination": "/wallet.html"
+    },
+    {
+      "source": "/website-admin",
+      "destination": "/website-admin.html"
+    },
+    {
+      "source": "/withdraw",
+      "destination": "/withdraw.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
   ]
 }

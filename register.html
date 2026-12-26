@@ -545,7 +545,7 @@ window.addEventListener('storage',function(e){if(e.key==='tn_admin_demo'||e.key=
 <script>
 if(window.firebase)firebase.initializeApp({apiKey:"AIzaSyAt8ybATSlffKj6vDFZ7UsoJdpipFYgywo",authDomain:"techearnglobalbusinessplatform.firebaseapp.com",databaseURL:"https://techearnglobalbusinessplatform-default-rtdb.firebaseio.com",projectId:"techearnglobalbusinessplatform",storageBucket:"techearnglobalbusinessplatform.firebasestorage.app",messagingSenderId:"947483153265",appId:"1:947483153265:web:a05a1a9f2ea66385249cd0"});
 </script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="/public/te-auth-bridge.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <style>
 #land{background:#f3f8ff;color:#0b2545;min-height:100vh;overflow:auto}
 #land .h{background:#0d6fd6;color:#fff;padding:36px 22px 40px;border-radius:0 0 32px 32px}
@@ -569,7 +569,7 @@ var HOME=window.TN_APP?'login':'land';if(!sg('tn_s'))go('reg');
 function mail(m){return m.replace(/\D/g,'').slice(-11)+'@users.techearn.app'}
 function fail(e){var c=e&&e.code||'';say((/network/.test(c)?(/^https?:/.test(location.protocol)?'ইন্টারনেট সংযোগ দেখুন বা VPN বন্ধ করুন':'ডাউনলোড করা ফাইল থেকে হবে না, ওয়েব লিংক (https) থেকে খুলুন')+' ('+c+')':/operation-not-supported|unauthorized-domain/.test(c)?'ওয়েব লিংক থেকে খুলুন এবং ডোমেইনটি Firebase-এ যোগ করুন ('+c+')':c==='auth/email-already-in-use'?'এই নম্বরে অ্যাকাউন্ট আছে':/password|credential|user-not-found/.test(c)?'মোবাইল বা পাসওয়ার্ড ভুল':/permission/i.test(c+e.message)?'ডাটাবেস অনুমতি নেই (Rules publish করুন)':'সমস্যা হয়েছে: '+(c||e.message)))}
 function enter(uid,p){if(localStorage.getItem('tn_uid')!==uid){['tn_u','tn_ledger','tn_reqs','tn_money_requests_v3','tn_profile_v3','tn_inbox_v3'].forEach(function(k){localStorage.removeItem(k)})}
- localStorage.setItem('tn_uid',uid);var old=sg('tn_u')||{};U=Object.assign({premium:false,main:0,credit:0},p,old);delete U.pass;ss('tn_u',U);ss('tn_s',1);boot()}
+ localStorage.setItem('tn_uid',uid);var old=sg('tn_u')||{};U=Object.assign({premium:false,main:0,credit:0},p,old);delete U.pass;ss('tn_u',U);ss('tn_s',1);location.replace('/home')}
 window.doReg=function(){if(!au)return toast('ইন্টারনেট সংযোগ দেখুন');var v=function(i){return $(i).value.trim()},n=v('rn'),m=v('rm'),p=$('rp').value;
  if(!n||!m||!v('re'))return toast('সব তথ্য পূরণ করুন');if(m.replace(/\D/g,'').length<11)return toast('সঠিক মোবাইল নম্বর দিন');if(p.length<8)return toast('পাসওয়ার্ড কমপক্ষে ৮ অক্ষর');
  if(p!==$('rc').value)return toast('পাসওয়ার্ড মিলছে না');if(!v('rr'))return toast('আপলাইন আইডি দিন');if(!$('ra').checked)return toast('শর্তাবলীতে একমত হন');
@@ -603,8 +603,8 @@ if('serviceWorker' in navigator)window.addEventListener('load',function(){naviga
 
 })();
 </script>
-<script>(function(){var r=new URLSearchParams(location.search).get('ref'),e=document.getElementById('rr');if(r&&e&&!e.value)e.value=r})();</script><script>(function(){var out=new URLSearchParams(location.search).has('logout');function home(){location.replace('index.html')}if(out){try{localStorage.setItem('tn_s','0');if(window.firebase&&firebase.auth)firebase.auth().signOut()}catch(e){}}else{try{if(+localStorage.getItem('tn_s'))return home()}catch(e){}}window.boot=home})();</script><script>window.doReg=async function(){const v=i=>document.getElementById(i).value.trim(),t=m=>window.toast?toast(m):alert(m);
+<script>(function(){var r=new URLSearchParams(location.search).get('ref'),e=document.getElementById('rr');if(r&&e&&!e.value)e.value=r})();</script><script>(function(){var out=new URLSearchParams(location.search).has('logout');function home(){location.replace('/home')}if(out){try{localStorage.setItem('tn_s','0');if(window.firebase&&firebase.auth)firebase.auth().signOut()}catch(e){}}else{try{if(+localStorage.getItem('tn_s'))return home()}catch(e){}}window.boot=home})();</script><script>window.doReg=async function(){const v=i=>document.getElementById(i).value.trim(),t=m=>window.toast?toast(m):alert(m);
 if(v('rp')!==v('rc'))return t('পাসওয়ার্ড মিলছে না');if(!document.getElementById('ra').checked)return t('শর্তাবলীতে সম্মতি দিন');
 const b=document.querySelector('#reg button.bg');b.disabled=true;
 try{const r=await fetch('/api/te',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'register',name:v('rn'),mobile:v('rm'),email:v('re'),password:v('rp'),ref:v('rr')})}),d=await r.json();if(!r.ok)throw Error(d.error);
-await firebase.auth().signInWithEmailAndPassword(v('rm').replace(/\D/g,'').slice(-11)+'@users.techearn.app',v('rp'));localStorage.setItem('tn_s','1');location.replace('index.html')}catch(e){t(e.message||'রেজিস্ট্রেশন হয়নি');b.disabled=false}};</script></body></html>
+await firebase.auth().signInWithEmailAndPassword(v('rm').replace(/\D/g,'').slice(-11)+'@users.techearn.app',v('rp'));localStorage.setItem('tn_s','1');location.replace('/home')}catch(e){t(e.message||'রেজিস্ট্রেশন হয়নি');b.disabled=false}};</script></body></html>
