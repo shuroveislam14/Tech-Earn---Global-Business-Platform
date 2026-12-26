@@ -1,0 +1,20 @@
+{
+  "public": {
+    "/": "index.html",
+    "/login": "login.html",
+    "/register": "register.html",
+    "/forgot-password": "forgot-password.html"
+  },
+  "authenticated": {
+    "/home": "home.html",
+    "/profile": "profile.html",
+    "/wallet": "wallet.html",
+    "/deposit": "deposit.html",
+    "/withdraw": "withdraw.html",
+    "/referral": "referral.html",
+    "/my-tasks": "my-tasks.html",
+    "/my-submissions": "my-submissions.html",
+    "/notifications": "notifications.html"
+  },
+  "note": "Other feature HTML files remain available at their existing .html paths. Add friendly aliases only after confirming each route."
+}

@@ -1,21 +1,13 @@
-/* Tech Earn shared page guard. Public pages must not include this file. */
+/* Signed-in users only. Real data protection is in database.rules.json and api/te.js. */
 (function(){
-  'use strict';
-  var cfg={apiKey:'AIzaSyAt8ybATSlffKj6vDFZ7UsoJdpipFYgywo',authDomain:'techearnglobalbusinessplatform.firebaseapp.com',databaseURL:'https://techearnglobalbusinessplatform-default-rtdb.firebaseio.com',projectId:'techearnglobalbusinessplatform',appId:'1:947483153265:web:a05a1a9f2ea66385249cd0'};
+  var root=document.documentElement;root.style.visibility='hidden';
   var login='/login?next='+encodeURIComponent(location.pathname+location.search);
-  function load(src){return new Promise(function(resolve,reject){var s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=reject;document.head.appendChild(s);});}
-  function showError(){document.documentElement.innerHTML='<meta name="viewport" content="width=device-width,initial-scale=1"><main style="font:16px sans-serif;max-width:520px;margin:15vh auto;padding:24px;text-align:center"><h2>সংযোগ যাচাই করা যাচ্ছে না</h2><p>Firebase Authentication লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</p><a href="/login">Login</a></main>';}
-  (async function(){
-    try{
-      if(!window.firebase) await load('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
-      if(!window.firebase.auth) await load('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js');
-      var app=firebase.apps.some(function(x){return x.name==='[DEFAULT]';})?firebase.app():firebase.initializeApp(cfg);
-      var auth=app.auth();
-      auth.onAuthStateChanged(function(user){
-        if(!user){location.replace(login);return;}
-        // Keep a legacy marker only for older UI widgets; never use it as the security check.
-        try{localStorage.setItem('tn_uid',user.uid);localStorage.setItem('tn_s','1');}catch(e){}
-      });
-    }catch(e){console.error('Tech Earn auth guard:',e);showError();}
-  })();
+  if(!window.firebase||!firebase.auth){root.style.visibility='';document.addEventListener('DOMContentLoaded',function(){document.body.textContent='সংযোগ যাচাই করা যায়নি। ইন্টারনেট দেখে পেজটি রিফ্রেশ করুন।'});window.stop&&setTimeout(window.stop,0);return}
+  if(!firebase.apps.length)firebase.initializeApp({apiKey:'AIzaSyAt8ybATSlffKj6vDFZ7UsoJdpipFYgywo',authDomain:'techearnglobalbusinessplatform.firebaseapp.com',databaseURL:'https://techearnglobalbusinessplatform-default-rtdb.firebaseio.com',projectId:'techearnglobalbusinessplatform',appId:'1:947483153265:web:a05a1a9f2ea66385249cd0'});
+  firebase.auth().onAuthStateChanged(function(u){
+    if(!u||u.isAnonymous||!u.email){root.style.visibility='hidden';try{localStorage.setItem('tn_s','0')}catch(e){}location.replace(login);return}
+    var s=document.createElement('style');s.textContent='#dw a[href="login.html"],#dw a[href="register.html"]{display:none}';root.appendChild(s);
+    root.style.visibility='';
+  });
+  addEventListener('pageshow',function(e){if(e.persisted)location.reload()});
 })();

@@ -1,5 +1,4 @@
-const TE_CONFIG={apiKey:"AIzaSyAt8ybATSlffKj6vDFZ7UsoJdpipFYgywo",authDomain:"techearnglobalbusinessplatform.firebaseapp.com",databaseURL:"https://techearnglobalbusinessplatform-default-rtdb.firebaseio.com",projectId:"techearnglobalbusinessplatform",appId:"1:947483153265:web:a05a1a9f2ea66385249cd0"};
-if(!firebase.apps.length)firebase.initializeApp(TE_CONFIG);
+if(!firebase.apps.length)firebase.initializeApp({apiKey:"AIzaSyAt8ybATSlffKj6vDFZ7UsoJdpipFYgywo",authDomain:"techearnglobalbusinessplatform.firebaseapp.com",databaseURL:"https://techearnglobalbusinessplatform-default-rtdb.firebaseio.com",projectId:"techearnglobalbusinessplatform",appId:"1:947483153265:web:a05a1a9f2ea66385249cd0"});
 const $=i=>document.getElementById(i);
 async function api(body){const u=firebase.auth().currentUser,h={'Content-Type':'application/json'};if(u)h.Authorization='Bearer '+await u.getIdToken();const r=await fetch('/api/te',{method:'POST',headers:h,body:JSON.stringify(body)}),d=await r.json().catch(()=>({error:'সার্ভার পাওয়া যায়নি'}));if(!r.ok||d.error)throw Error(d.error||'সমস্যা হয়েছে');return d}
 function line(box,text){const p=document.createElement('p');p.textContent=text;box.appendChild(p);return p}

@@ -1,17 +1,13 @@
-# Tech Earn সেটআপ
-## ১. GitHub
-ZIP-এর বাইরের সব ফাইল মূল জায়গায় আপলোড করুন। ফোনে `api` ফোল্ডার না গেলে: Add file > Create new file > নাম লিখুন `api/te.js` > কোড পেস্ট > Commit।
-`package.json` ও `vercel.json` বদলাবে; আগেরগুলোর কপি রাখুন।
-## ২. Firebase
-- Authentication: Email/Password ও Anonymous চালু করুন।
-- Realtime Database > Rules: আগের rules কপি করে রেখে `database.rules.json` পেস্ট করে Publish করুন।
-- Project settings > Service accounts > Generate new private key।
-- Authentication > Users > Add user: অ্যাডমিনের ইমেইল ও শক্ত পাসওয়ার্ড দিন, UID কপি করুন।
-- Database > Data: `admins/<UID>` = true (boolean)।
-## ৩. Vercel
-Settings > Environment Variables: নাম `FIREBASE_SERVICE_ACCOUNT`, মান হিসেবে ডাউনলোড করা JSON ফাইলের পুরো লেখা। তারপর Redeploy।
-## ৪. অ্যাপ
-- ওয়েবসাইট: /
-- ইউজার অ্যাপ: /user.html
-- অ্যাডমিন অ্যাপ: /admin-app.html (Chrome মেনু > Add to Home screen)
-- ওয়েবসাইট লেখা: /website-admin.html (দেখানো UID-ও `admins`-এ যোগ করুন)
+# Tech Earn
+## আপলোড
+তিনটি ZIP-ই খুলে সব ফাইল একই রিপোর মূল জায়গায় রাখুন। `api/te.js` ও `.github/dependabot.yml` ফোল্ডারসহ থাকতে হবে (ফোনে: Add file > Create new file > পুরো পথ লিখে কোড পেস্ট)।
+## Firebase
+1. Authentication: Email/Password চালু; Settings > Authorized domains-এ tech-earn.vercel.app।
+2. Realtime Database > Rules: পুরোনো rules কপি রেখে database.rules.json পেস্ট করে Publish।
+3. Authentication > Add user দিয়ে অ্যাডমিন বানান, তারপর Database-এ `admins/<UID>` = true।
+## Vercel
+FIREBASE_SERVICE_ACCOUNT = service account JSON-এর পুরো লেখা, তারপর Redeploy। এই key কখনো GitHub-এ দেবেন না।
+## অ্যাপ ইনস্টল (Chrome মেনু > Add to Home screen / Install app)
+- ইউজার: /login
+- অ্যাডমিন: /admin
+ওয়েবসাইটের লেখা বদলাতে আগে অ্যাডমিন অ্যাকাউন্টে লগইন করে /website-admin খুলুন।

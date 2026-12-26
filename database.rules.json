@@ -13,7 +13,10 @@
     "users": {
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",
-        ".write": "auth != null && auth.uid === $uid"
+        ".write": "auth != null && auth.uid === $uid",
+        "premium": {
+          ".validate": "newData.val() === false || newData.val() === data.val()"
+        }
       }
     },
     "submissions": {
